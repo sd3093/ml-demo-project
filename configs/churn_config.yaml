@@ -1,0 +1,38 @@
+# Churn Model Configuration
+# -------------------------
+
+model:
+  name: "random_forest_baseline"
+  version: "1.0.0"
+  
+hyperparameters:
+  n_estimators: 100
+  max_depth: 10
+  min_samples_split: 5
+  min_samples_leaf: 2
+  random_state: 42
+
+training:
+  test_size: 0.2
+  validation_size: 0.1
+  stratify: true
+  
+preprocessing:
+  missing_value_strategy: "median"
+  scale_features: true
+  encode_categoricals: true
+
+features:
+  target: "churned"
+  exclude:
+    - "customer_id"
+    - "signup_date"
+  
+mlflow:
+  experiment_name: "churn-prediction"
+  tracking_uri: "http://localhost:5000"
+  
+paths:
+  data: "../data/customers.csv"
+  model_output: "../models/"
+  metrics_output: "../metrics/"
