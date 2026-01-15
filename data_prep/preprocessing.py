@@ -5,6 +5,8 @@ Preprocessing utilities for churn prediction pipeline.
 import pandas as pd
 import numpy as np
 from typing import List, Optional
+import seaborn as sns
+import matplotlib.pyplot as plt
 
 
 def handle_missing_values(df: pd.DataFrame, strategy: str = 'median') -> pd.DataFrame:
@@ -16,7 +18,7 @@ def handle_missing_values(df: pd.DataFrame, strategy: str = 'median') -> pd.Data
         strategy: Imputation strategy ('median', 'mean', 'mode', 'drop')
     
     Returns:
-        DataFrame with missing values handled
+        DataFrame with missing values handled. Note that this is just a test
     """
     df_clean = df.copy()
     
